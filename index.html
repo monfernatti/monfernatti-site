@@ -226,7 +226,7 @@ body::before{background:var(--topo)}
 .nav a.crm{border-color:var(--linha);color:var(--topo-fg)}
 .nav a.wa{background:var(--marca);color:#fff}
 .nav a.wa:hover{background:var(--marca-2)}
-@media(min-width:1141px){.nav{gap:2px}.nav a{padding:8px 10px}}
+@media(min-width:1241px){.nav{gap:2px}.nav a{padding:8px 10px}}
 
 .hero2{background:var(--card)}
 .hero2 .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding-block:56px 44px}
@@ -366,7 +366,7 @@ body::before{background:var(--topo)}
 .lista-links span{font-size:13px;color:var(--muted)}
 .lista{margin:0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:4px}
 .menu-btn{display:none;margin-left:auto;border:1px solid var(--linha);background:var(--card);border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;color:var(--topo-fg)}
-@media(max-width:1140px){
+@media(max-width:1240px){
   .menu-btn{display:inline-flex}
   .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--topo);border-bottom:1px solid var(--linha);flex-direction:column;padding:8px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));box-shadow:0 12px 24px rgba(0,0,0,.08)}
   .nav.aberto{display:flex}
@@ -918,6 +918,39 @@ b.fd-logo{height:auto;color:#d1ae70;font-family:"Barlow Condensed",Arial,sans-se
 .gu-it-a .link-btn{margin:0;font-size:12.5px;white-space:nowrap}
 @media(max-width:900px){.gu-duas{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.gu-it{flex-wrap:wrap}.gu-it-a{padding-left:28px}.gu-passos li{grid-template-columns:30px minmax(0,1fr);padding:12px}.gu-passos li::before{width:30px;height:30px}}
+
+/* Avaliações e perícias (#pericias e /avaliacao-e-pericia) */
+.pe-hero{background:var(--marca);color:#e7ece8}
+.pe-hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center;padding-block:56px 48px}
+.pe-hero h1{color:#fff;font-size:clamp(36px,5vw,58px);margin:10px 0 14px;max-width:18ch}
+.pe-hero p.sub{color:#cfd8d2;max-width:56ch;font-size:16px;margin:0 0 22px}
+.pe-cred{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.pe-cred li{border:1px solid rgba(201,164,100,.55);color:var(--ouro);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.pe-hero .chips{gap:10px}
+.pe-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;display:flex;gap:16px;align-items:center}
+.pe-card b{display:block;color:#fff;font-size:17px}
+.pe-card span{display:block;color:#cfd8d2;font-size:13px;margin-top:2px}
+@media(max-width:860px){.pe-hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:40px 36px}}
+.pe-para{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.pe-passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:pe}
+.pe-passos li{counter-increment:pe;background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.pe-passos li::before{content:counter(pe,decimal-leading-zero);font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--ouro-forte)}
+.pe-passos b{font-size:15px}
+.pe-passos span{font-size:13px;color:var(--muted)}
+.pe-duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.pe-duas{grid-template-columns:minmax(0,1fr)}}
+.pe-recebe{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pe-recebe li{display:flex;gap:10px;align-items:flex-start}
+.pe-recebe li::before{content:"✓";color:var(--ouro-forte);font-weight:800;flex:none}
+.pe-form{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:90px}
+.pe-form h2{font-size:clamp(28px,3.2vw,36px)}
+.pe-form fieldset{border:0;margin:0;padding:0;min-width:0}
+.pe-form legend{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;padding:0}
+.pe-form .chip:has(input:checked){background:var(--ouro);border-color:var(--ouro);color:#1d2823}
+.pe-form .chip:has(input:focus-visible){outline:2px solid var(--ouro);outline-offset:2px}
+.pe-form .opc{font-weight:500}
+@media(max-width:600px){.pe-form .linha2{grid-template-columns:minmax(0,1fr)}.pe-form{padding:16px}}
+.pe-ok{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 </style>
 </head>
 <body>
@@ -931,7 +964,8 @@ b.fd-logo{height:auto;color:#d1ae70;font-family:"Barlow Condensed",Arial,sans-se
       <a href="#alugar" data-r="alugar">Alugar</a>
       <a href="#corretores" data-r="corretores">Corretores</a>
       <a href="#servicos" data-r="servicos">Serviços</a>
-      <a href="#informacoes" data-r="informacoes">Informações úteis</a>
+      <a href="#pericias" data-r="pericias">Perícias</a>
+      <a href="#informacoes" data-r="informacoes" title="Informações úteis">Informações</a>
       <a href="#avaliar" data-r="avaliar">Avaliar imóvel</a>
       <a href="#anunciar" data-r="anunciar" class="hide-m">Anunciar imóvel</a>
       <a href="#favoritos" data-r="favoritos" class="hide-m">♡ Favoritos</a>
@@ -947,7 +981,7 @@ b.fd-logo{height:auto;color:#d1ae70;font-family:"Barlow Condensed",Arial,sans-se
 <footer class="rodape">
   <div class="wrap">
     <div><b>Fernando Monfernatti</b> · Corretor de Imóveis · CRECI 43397-PR<br>Rua dos Bandeirantes, 315, Sala 02, Centro, Cornélio Procópio, PR</div>
-    <div>WhatsApp <b class="tab">(43) 99977-9003</b><br>monfernattiimoveis@gmail.com<br><a href="https://www.instagram.com/monfernattiimoveis/" target="_blank" rel="noopener" style="color:inherit">Instagram @monfernattiimoveis</a><br><a href="#entrar" style="color:inherit;opacity:.7">Área do corretor</a></div>
+    <div>WhatsApp <b class="tab">(43) 99977-9003</b><br>monfernattiimoveis@gmail.com<br><a href="https://www.instagram.com/monfernattiimoveis/" target="_blank" rel="noopener" style="color:inherit">Instagram @monfernattiimoveis</a><br><a href="/avaliacao-e-pericia" style="color:inherit">Avaliação de imóveis e perícia judicial</a><br><a href="#entrar" style="color:inherit;opacity:.7">Área do corretor</a></div>
   </div>
 </footer>
 <a class="whats-float" id="whats-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" href="https://wa.me/5543999779003"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 1.9 1.1 2.7 1.1 1.6 2.5 2.9 4.2 3.7.5.2.9.4 1.4.5.5.2 1.1.2 1.6.1.6-.1 1.2-.5 1.5-1 .2-.3.2-.7.1-1.1l-.2-.2z"/></svg></a>
@@ -1023,6 +1057,7 @@ function ordenar(l){ return [...l].sort((a,b)=>(b.destaque?1:0)-(a.destaque?1:0)
 
 /* ---------- Rotas ---------- */
 function rota(){
+  if(!location.hash && location.pathname.replace(/\/$/,"")==="/avaliacao-e-pericia") return {nome:"pericias"};
   const h = (location.hash||"#inicio").slice(1);
   if(h.startsWith("imovel-")) return {nome:"imovel", id:h.slice(7)};
   return {nome:h||"inicio"};
@@ -1030,6 +1065,8 @@ function rota(){
 window.addEventListener("hashchange", ()=>{ $("#nav").classList.remove("aberto"); $("#menu-btn").setAttribute("aria-expanded","false"); render(); window.scrollTo(0,0); });
 document.getElementById("menu-btn").onclick=()=>{ const ab=$("#nav").classList.toggle("aberto"); $("#menu-btn").setAttribute("aria-expanded",String(ab)); };
 
+const TITULO_PADRAO = document.title, DESC_PADRAO = (document.querySelector('meta[name="description"]')||{}).content||"";
+function metaPagina(t, d){ document.title = t; const m = document.querySelector('meta[name="description"]'); if(m) m.content = d; }
 function render(){
   const r = rota();
   document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on", a.dataset.r===r.nome));
@@ -1039,7 +1076,9 @@ function render(){
   if(r.nome!=="crm" && $("#doc-tela")) fecharDoc(true);
   if(r.nome!=="crm" && $("#av-tela")) fecharEstudo(true);
   if(r.nome==="crm") return renderCrm(app);
+  metaPagina(r.nome==="pericias" ? PE_TITULO : TITULO_PADRAO, r.nome==="pericias" ? PE_DESC : DESC_PADRAO);
   if(r.nome==="avaliar") return renderAvaliar(app);
+  if(r.nome==="pericias") return renderPericias(app);
   if(r.nome==="entrar"||r.nome==="nova-senha") return renderEntrar(app, r.nome);
   if(!S.carregado){
     app.innerHTML = S.erroDb
@@ -1181,6 +1220,7 @@ function renderInicio(app){
       <a class="btn btn-whats" target="_blank" rel="noopener" href="${waLink("Olá Fernando, vim pelo site e gostaria de atendimento.")}">${ICO.whats} Falar no WhatsApp</a>
       <a class="btn btn-ouro" href="#anunciar">Quero vender ou alugar meu imóvel</a>
       <a class="btn btn-linha" style="color:#fff;border-color:rgba(255,255,255,.4)" href="#avaliar">Quanto vale meu imóvel?</a>
+      <a class="btn btn-linha" style="color:#fff;border-color:rgba(255,255,255,.4)" href="#pericias">Avaliação para inventário ou processo</a>
       <a class="btn btn-linha" style="color:#fff;border-color:rgba(255,255,255,.4)" target="_blank" rel="noopener" href="${INSTA}">${ICO.insta} Siga @monfernattiimoveis</a>
       <span style="color:#cfd8d2;font-size:13px">Rua dos Bandeirantes, 315, Sala 02, Centro, Cornélio Procópio, PR</span>
     </div>
@@ -1437,7 +1477,7 @@ function renderCorretores(app){
 const SERVICOS = [
   ["Venda de imóveis","Divulgação com fotos profissionais, filtragem de interessados, acompanhamento das visitas e negociação até a escritura.","Quero vender meu imóvel"],
   ["Locação","Anúncio, análise do inquilino, contrato e vistoria de entrada e saída para quem quer alugar com segurança.","Quero alugar meu imóvel"],
-  ["Avaliação e perícia judicial","Laudo de avaliação feito por avaliador com CNAI e atuação como perito judicial em processos que envolvem imóveis: inventário, partilha, divórcio e ações de cobrança.","Preciso de uma avaliação ou perícia"],
+  ["Avaliação e perícia judicial","Parecer de avaliação (PTAM) feito por avaliador com CNAI, perícia judicial e assistência técnica a advogados em processos que envolvem imóveis: inventário, partilha, divórcio, aluguel e desapropriação.","Preciso de uma avaliação ou perícia","#pericias"],
   ["Busca personalizada","Não achou o imóvel que procura? Diga o que precisa e nós procuramos para você, inclusive fora do site.","Quero que procurem para mim"],
   ["Assessoria em financiamento","Simulação nos principais bancos, orientação sobre FGTS e acompanhamento da aprovação de crédito.","Quero ajuda com financiamento"],
   ["Documentação e escritura","Conferência de matrícula e certidões, contrato de compra e venda, ITBI e registro em cartório.","Tenho dúvidas sobre documentação"]
@@ -1446,9 +1486,164 @@ function renderServicos(app){
   app.innerHTML = `<section class="wrap sec">
     <span class="eyebrow">O que fazemos</span>
     <div class="sec-h"><div><h2>Serviços</h2><p>Do primeiro contato à entrega das chaves, com um corretor acompanhando cada etapa.</p></div></div>
-    <div class="servicos">${SERVICOS.map(([t,d,cta],k)=>`<article class="servico"><span class="s-num tab">${String(k+1).padStart(2,"0")}</span><h3>${t}</h3><p>${d}</p><a class="link-btn" target="_blank" rel="noopener" href="${waLink("Olá, vim pelo site. "+cta+".")}">${cta} →</a></article>`).join("")}</div>
+    <div class="servicos">${SERVICOS.map(([t,d,cta,pag],k)=>`<article class="servico"><span class="s-num tab">${String(k+1).padStart(2,"0")}</span><h3>${t}</h3><p>${d}</p>${pag?`<a class="link-btn" href="${pag}">Ver avaliações e perícias →</a>`:`<a class="link-btn" target="_blank" rel="noopener" href="${waLink("Olá, vim pelo site. "+cta+".")}">${cta} →</a>`}</article>`).join("")}</div>
     <div class="cta-faixa"><div><h3>Quer anunciar seu imóvel?</h3><p>Conte um pouco sobre ele e retornamos para combinar a avaliação. Ainda não sabe o preço? Peça um estudo de mercado gratuito.</p></div><div class="chips"><a class="btn btn-vaz" href="#avaliar">Quanto vale meu imóvel?</a><a class="btn btn-ouro" href="#anunciar">Anunciar imóvel</a></div></div>
   </section>`;
+}
+
+/* ---------- Avaliações e perícias ---------- */
+/* Página para advogados, herdeiros e proprietários que precisam de um valor com respaldo técnico.
+   O pedido entra no CRM como lead (interesse "Avaliação/Perícia", respostas em lead.pericia). */
+const PE_SERVICOS = [
+  {k:"ptam", t:"Parecer de avaliação (PTAM)", para:"Proprietários, herdeiros, empresas", d:"Valor de mercado do imóvel com vistoria, pesquisa de imóveis semelhantes e tratamento estatístico, para compra, venda, inventário, partilha, divórcio ou garantia."},
+  {k:"judicial", t:"Perícia judicial", para:"Varas e juízos", d:"Atuação como perito nomeado pelo juízo em processos que envolvem imóveis: vistoria, pesquisa de mercado, laudo nos autos e esclarecimentos dentro do prazo fixado."},
+  {k:"assistencia", t:"Assistência técnica", para:"Advogados das partes", d:"Apoio ao advogado do autor ou do réu: análise do caso, quesitos, acompanhamento da vistoria do perito e parecer técnico sobre o laudo apresentado."},
+  {k:"aluguel", t:"Valor de aluguel", para:"Locadores, locatários e advogados", d:"Valor locativo de mercado para ações renovatórias e revisionais, reajuste de contrato ou definição do aluguel de imóveis comerciais e residenciais."},
+  {k:"partilha", t:"Divisão e extinção de condomínio", para:"Herdeiros, ex-cônjuges e sócios", d:"Avaliação de cada parte do imóvel para divisão, venda de quota, extinção de condomínio e acordos entre herdeiros ou sócios."},
+  {k:"tributos", t:"ITBI, IPTU e desapropriação", para:"Proprietários e advogados", d:"Valor de mercado para contestar a base de cálculo de ITBI ou IPTU e para discutir a indenização em desapropriações."}
+];
+const PE_PERFIS = ["Advogado(a)","Proprietário(a) ou herdeiro(a)","Empresa ou banco","Outro"];
+const PE_PRAZOS = ["Sem prazo definido","Em até 15 dias","Em até 30 dias","Prazo judicial já correndo"];
+const PE_TITULO = "Avaliação de imóveis e perícia judicial em Cornélio Procópio | Monfernatti";
+const PE_DESC = "Parecer de avaliação (PTAM), perícia judicial e assistência técnica em imóveis em Cornélio Procópio e região. Fernando Monfernatti, CRECI 43397-PR, avaliador CNAI 46.678 e perito judicial.";
+const peServ = k => PE_SERVICOS.find(s=>s.k===k);
+const peJudicial = p => p && (p.servico==="judicial" || p.servico==="assistencia" || !!p.processo);
+
+function renderPericias(app){
+  const c = corretorDe("fernando");
+  app.innerHTML = `
+  <section class="pe-hero"><div class="wrap">
+    <div style="min-width:0">
+      <span class="eyebrow">Avaliações e perícias imobiliárias</span>
+      <h1>Avaliação de imóveis e perícia judicial em Cornélio Procópio e região</h1>
+      <p class="sub">Valor de mercado com vistoria, pesquisa de imóveis semelhantes e método explicado passo a passo. Para advogados, herdeiros, proprietários e empresas que precisam de um número que se sustente.</p>
+      <ul class="pe-cred"><li>CRECI 43397-PR</li><li>Avaliador CNAI 46.678</li><li>Perito judicial</li></ul>
+      <div class="chips"><a class="btn btn-ouro" href="#pe-pedido" data-ir-form>Pedir orçamento</a><a class="btn btn-whats" target="_blank" rel="noopener" href="${waLink("Olá Fernando, sou advogado(a) e preciso de uma avaliação ou assistência técnica em um processo.")}">${ICO.whats} Sou advogado(a)</a></div>
+    </div>
+    <div class="pe-card">${avatar(c,72)}<div><b>${esc(c.nome)}</b><span>Corretor, avaliador de imóveis e perito judicial</span><span>Atende Cornélio Procópio e o Norte Pioneiro do Paraná</span></div></div>
+  </div></section>
+
+  <section class="wrap sec">
+    <div class="sec-h"><div><h2>O que eu faço</h2><p>Escolha o serviço para já preencher o pedido de orçamento.</p></div></div>
+    <div class="servicos">${PE_SERVICOS.map((s,k)=>`<article class="servico"><span class="s-num tab">${String(k+1).padStart(2,"0")}</span><h3>${esc(s.t)}</h3><span class="pe-para">Para: ${esc(s.para)}</span><p>${esc(s.d)}</p><button class="link-btn" type="button" data-pe-serv="${s.k}">Pedir orçamento deste serviço →</button></article>`).join("")}</div>
+    <div class="cta-faixa"><div><span class="eyebrow">Para advogados</span><h3>Assistência técnica com prazo combinado</h3><p>Quesitos, acompanhamento da vistoria e parecer sobre o laudo do perito, em linguagem que o juiz entende. Envie o número do processo e eu retorno com orçamento.</p></div><a class="btn btn-ouro" href="#pe-pedido" data-ir-form data-pe-perfil="Advogado(a)">Enviar o processo</a></div>
+  </section>
+
+  <section class="sec suave"><div class="wrap">
+    <div class="sec-h"><div><h2>Como funciona</h2><p>Do primeiro contato à entrega, você sabe o que acontece em cada etapa.</p></div></div>
+    <ol class="pe-passos">
+      <li><b>Pedido</b><span>Você conta a finalidade e envia o que tiver: matrícula, IPTU, fotos ou o número do processo.</span></li>
+      <li><b>Orçamento</b><span>Retorno com valor e prazo. Na perícia judicial, os honorários são propostos ao juízo.</span></li>
+      <li><b>Vistoria</b><span>Visita ao imóvel com fotos, medições e conferência do estado de conservação.</span></li>
+      <li><b>Pesquisa de mercado</b><span>Comparação com imóveis semelhantes ofertados e vendidos na região.</span></li>
+      <li><b>Entrega</b><span>Documento assinado, com memória de cálculo, dentro do prazo combinado.</span></li>
+      <li><b>Esclarecimentos</b><span>Respondo dúvidas e quesitos complementares sobre o trabalho entregue.</span></li>
+    </ol>
+  </div></section>
+
+  <section class="wrap sec"><div class="pe-duas">
+    <div>
+      <div class="sec-h"><div><h2>O que você recebe</h2><p>Um documento que outra pessoa consegue conferir.</p></div></div>
+      <ul class="pe-recebe">
+        <li>Identificação do imóvel, do solicitante e da finalidade da avaliação</li>
+        <li>Relatório de vistoria com fotos e situação da documentação</li>
+        <li>Amostra de imóveis semelhantes, com fonte e data de cada um</li>
+        <li>Tratamento dos dados e cálculo explicados, sem caixa-preta</li>
+        <li>Valor final com faixa mínima e máxima</li>
+        <li>Assinatura com CRECI e CNAI, pronta para juntar ao processo ou ao inventário</li>
+      </ul>
+      <p class="aviso" style="margin-top:20px">Só quer ter uma ideia do preço para vender? O <a href="#avaliar" style="color:var(--ouro-forte);font-weight:700">estudo de mercado gratuito</a> resolve em 3 minutos. O parecer desta página é para quando o valor precisa ser apresentado a terceiros.</p>
+    </div>
+    ${formPericia()}
+  </div></section>
+
+  <section class="wrap sec" style="padding-top:0">
+    <div class="sec-h"><div><h2>Perguntas frequentes</h2></div></div>
+    <div class="faq">
+      <details><summary>Quanto custa uma avaliação?</summary><p>Depende da finalidade, do tipo e do tamanho do imóvel e da documentação disponível. Envie o pedido e eu retorno com o orçamento. Na perícia judicial, os honorários são arbitrados pelo juiz e, em regra, adiantados pela parte que pediu a perícia.</p></details>
+      <details><summary>Qual o prazo de entrega?</summary><p>É combinado no orçamento, a partir da vistoria. Na perícia judicial vale o prazo fixado pelo juízo.</p></details>
+      <details><summary>Qual a diferença entre PTAM e laudo de engenharia?</summary><p>O PTAM (Parecer Técnico de Avaliação Mercadológica) é o documento de avaliação feito por corretor de imóveis, previsto na Resolução COFECI 1.066/2007. Ele é aceito em inventários, partilhas, divórcios e na maior parte dos processos. Quando o caso exigir laudo de engenharia pela ABNT NBR 14653, eu aviso já no orçamento.</p></details>
+      <details><summary>Que documentos devo enviar?</summary><p>Matrícula atualizada, carnê do IPTU, planta ou croqui se houver, fotos e, nos casos judiciais, o número do processo e a decisão que determinou a perícia. Se faltar algo, eu ajudo a conseguir.</p></details>
+      <details><summary>Você atende fora de Cornélio Procópio?</summary><p>Sim, em toda a região do Norte Pioneiro. Para cidades mais distantes, o deslocamento entra no orçamento.</p></details>
+    </div>
+  </section>`;
+  ligarPericias(app);
+}
+
+function formPericia(){
+  const ops = (lista, nome) => lista.map(v=>`<label class="chip"><input type="radio" name="${nome}" value="${esc(v)}"> ${esc(v)}</label>`).join("");
+  return `<form class="pe-form" id="pe-pedido" novalidate>
+    <div><span class="eyebrow">Orçamento sem compromisso</span><h2>Peça seu orçamento</h2></div>
+    <label class="campo">Serviço<select id="pe-servico"><option value="">Ainda não sei, quero orientação</option>${PE_SERVICOS.map(s=>`<option value="${s.k}">${esc(s.t)}</option>`).join("")}</select></label>
+    <fieldset><legend>Você é</legend><div class="chips">${ops(PE_PERFIS,"pe-perfil")}</div></fieldset>
+    <div class="linha2"><label class="campo">Tipo de imóvel<select id="pe-tipo"><option value="">Selecione</option>${CATEGORIAS.map(c=>`<option>${esc(c)}</option>`).join("")}</select></label>
+      <label class="campo">Cidade do imóvel<input id="pe-cidade" value="Cornélio Procópio" autocomplete="address-level2"></label></div>
+    <div class="linha2"><label class="campo"><span>Nº do processo <span class="opc">(se houver)</span></span><input id="pe-processo" inputmode="numeric" placeholder="0000000-00.0000.8.16.0000"></label>
+      <label class="campo"><span>Comarca ou vara <span class="opc">(se houver)</span></span><input id="pe-comarca" placeholder="Ex.: 1ª Vara Cível de Cornélio Procópio"></label></div>
+    <fieldset><legend>Para quando precisa</legend><div class="chips">${ops(PE_PRAZOS,"pe-prazo")}</div></fieldset>
+    <div class="linha2"><label class="campo">Seu nome<input id="pe-nome" required autocomplete="name"></label>
+      <label class="campo">Celular com DDD<input id="pe-cel" required inputmode="tel" autocomplete="tel"></label></div>
+    <label class="campo"><span>E-mail <span class="opc">(opcional)</span></span><input id="pe-email" type="email" autocomplete="email"></label>
+    <label class="campo">Conte um pouco do caso<textarea id="pe-msg" rows="3" placeholder="Endereço ou bairro, finalidade da avaliação, o que já tem de documento"></textarea></label>
+    <label class="av-mel" aria-hidden="true">Empresa<input id="pe-mel" tabindex="-1" autocomplete="off"></label>
+    <button class="btn btn-ouro" type="submit">Enviar pedido</button>
+    <div id="pe-ret" class="nota">Seus dados ficam só com o avaliador e são usados apenas para responder este pedido.</div>
+  </form>`;
+}
+
+function peResumo(p){
+  const s = peServ(p.servico);
+  return [s?s.t:"Avaliação ou perícia (a definir)", p.perfil, [p.tipo, p.cidade].filter(Boolean).join(" em "), p.processo?"Processo "+p.processo:"", p.comarca, p.prazo].filter(Boolean).join(" · ");
+}
+
+function ligarPericias(app){
+  const form = $("#pe-pedido", app);
+  const irForm = () => window.scrollTo({top:form.getBoundingClientRect().top+scrollY-80, behavior:"smooth"});
+  app.querySelectorAll("[data-ir-form]").forEach(a=>a.addEventListener("click", e=>{
+    e.preventDefault();
+    if(a.dataset.pePerfil){ const r = form.querySelector(`input[name=pe-perfil][value="${a.dataset.pePerfil}"]`); if(r) r.checked = true; }
+    irForm();
+  }));
+  app.querySelectorAll("[data-pe-serv]").forEach(b=>b.onclick=()=>{
+    $("#pe-servico", form).value = b.dataset.peServ;
+    if(b.dataset.peServ==="assistencia"){ const r = form.querySelector('input[name=pe-perfil][value="Advogado(a)"]'); if(r) r.checked = true; }
+    irForm();
+  });
+  form.addEventListener("submit", async e=>{
+    e.preventDefault();
+    const ret = $("#pe-ret", form), val = id => $("#"+id, form).value.trim(), radio = n => (form.querySelector(`input[name=${n}]:checked`)||{}).value||"";
+    const nome = val("pe-nome"), cel = soDig(val("pe-cel"));
+    if(nome.length<2 || cel.length<10){ ret.className="err-box"; ret.textContent="Informe seu nome e um celular com DDD."; return; }
+    const p = {servico:$("#pe-servico", form).value, perfil:radio("pe-perfil"), tipo:$("#pe-tipo", form).value, cidade:val("pe-cidade"),
+      processo:val("pe-processo"), comarca:val("pe-comarca"), prazo:radio("pe-prazo"), enviadoEm:hoje()};
+    Object.keys(p).forEach(k=>{ if(!p[k]) delete p[k]; });
+    const resumo = peResumo(p), msg = val("pe-msg");
+    const waTxt = `Olá Fernando, enviei pelo site um pedido de orçamento: ${resumo}.${msg?"\n"+msg:""}`;
+    const feito = () => {
+      form.innerHTML = `<div class="pe-ok"><span class="eyebrow">Pedido recebido</span><h2>Obrigado, ${esc(primeiroNome(nome))}!</h2>
+        <p style="margin:0;color:var(--muted)">Vou analisar e responder pelo WhatsApp em até um dia útil. Se quiser adiantar, mande a matrícula ou o número do processo direto por lá.</p>
+        <a class="btn btn-whats" target="_blank" rel="noopener" href="${waLink(waTxt)}">${ICO.whats} Enviar documentos pelo WhatsApp</a></div>`;
+    };
+    if($("#pe-mel", form).value) return feito(); // robô: finge que enviou
+    const tags = [p.servico==="judicial"||p.servico==="assistencia" ? "Perícia" : "Laudo"];
+    if(p.perfil==="Advogado(a)") tags.push("Advogado");
+    if(p.prazo==="Prazo judicial já correndo") tags.push("Urgente");
+    const lead = {nome, celular:cel, email:val("pe-email"), mensagem:[resumo, msg].filter(Boolean).join("\n"),
+      origem:"Site", etapa:"novo", temperatura: (peJudicial(p) || /15 dias|correndo/.test(p.prazo||"")) ? "quente" : "morno",
+      criadoEm:hoje(), atualizadoEm:hoje(),
+      historico:[{quando:hoje(), tipo:"Sistema", texto:"Pedido de avaliação ou perícia recebido pelo site."}],
+      formulario:"Avaliações e perícias", interesse:"Avaliação/Perícia", tags, pericia:p};
+    const btn = form.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Enviando…";
+    try{
+      if(!S.db) throw new Error("sem db");
+      await S.db.collection("leads").add(lead);
+      feito();
+    }catch(err){
+      ret.className = "err-box";
+      ret.innerHTML = `Não consegui registrar agora. <a target="_blank" rel="noopener" href="${waLink(waTxt)}">Envie pelo WhatsApp (43) 99977-9003</a>.`;
+      btn.disabled = false; btn.textContent = "Enviar pedido";
+    }
+  });
 }
 
 /* ---------- Informações úteis ---------- */

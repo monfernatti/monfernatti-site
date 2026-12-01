@@ -6,7 +6,7 @@
 const DIA = 864e5;
 const CONTATOS_REAIS = ["WhatsApp","Ligação","E-mail","Visita","Reunião","Proposta"];
 const MOTIVOS_PERDA = ["Comprou com outro corretor","Desistiu da compra","Crédito não aprovado","Preço acima do que pode pagar","Parou de responder","Outro"];
-const ETIQUETAS_BASE = ["Investidor","Financiamento","FGTS","À vista","Permuta","Primeiro imóvel","Urgente"];
+const ETIQUETAS_BASE = ["Investidor","Financiamento","FGTS","À vista","Permuta","Primeiro imóvel","Urgente","Perícia","Laudo","Advogado"];
 const TIPOS_AUT = {exclusiva:"Exclusiva", simples:"Sem exclusividade", nenhuma:"Sem autorização assinada"};
 const NOMES_MODELO = {primeiro:"Primeiro contato", imovel:"Enviar imóvel", visita:"Confirmar visita", posvisita:"Depois da visita", retomar:"Retomar contato", livre:"Mensagem em branco"};
 const RAPIDOS = [
@@ -316,6 +316,20 @@ async function acao(nome, d, el){
 function focarFim(x){ x.focus(); const n = x.value.length; try{ x.setSelectionRange(n,n); }catch(e){} }
 
 /* ---------- gravações ---------- */
+/* Pedido vindo da página Avaliações e perícias (lead.pericia) */
+function secPericiaLead(l){
+  const p = l.pericia; if(!p) return "";
+  const s = typeof peServ==="function" ? peServ(p.servico) : null;
+  const linhas = [["Serviço", s ? s.t : "A definir"],["Solicitante", p.perfil],["Imóvel", [p.tipo, p.cidade].filter(Boolean).join(" em ")],
+    ["Processo", p.processo],["Comarca ou vara", p.comarca],["Prazo", p.prazo]].filter(x=>x[1]);
+  return `<section class="ld-sec"><div class="ld-rot">Pedido de avaliação ou perícia</div>
+    ${p.prazo==="Prazo judicial já correndo"?`<div class="aviso" style="border-left-color:var(--perigo);margin-bottom:8px"><b>Prazo judicial já correndo.</b> Responda hoje.</div>`:""}
+    <dl class="av-dl">${linhas.map(([r,v])=>`<div><dt>${esc(r)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></section>`;
+}
+function msgPrimeiroPericia(l){
+  const p = l.pericia || {}, s = typeof peServ==="function" ? peServ(p.servico) : null;
+  return `Recebi seu pedido de ${s ? s.t.toLowerCase() : "avaliação"}${p.processo?` (processo ${p.processo})`:""}. Para eu montar o orçamento, pode me mandar a matrícula do imóvel${p.processo?" e a decisão que determinou a perícia":""}? Se preferir, podemos conversar por ligação.`;
+}
 async function salvarLead(id, up, hist){
   const l = S.leads.find(x=>x._id===id); if(!l) return false;
   if(hist && hist.length) up.historico = [...(l.historico||[]), ...hist.map(h=>({quando:hoje(), ...h}))];
@@ -416,7 +430,7 @@ function msgModelo(id, l, ctx={}){
   const pn = primeiroNome(l.nome), eu = corretorDe(l.corretorId||"fernando").nome;
   const im = ctx.imovel || imovelPorId(l.imovelId), v = ctx.visita;
   switch(id){
-    case "primeiro": return `Olá ${pn}, tudo bem? Aqui é ${eu}, da Monfernatti Imóveis. ` + (l.avaliacao ? msgPrimeiroAvaliacao(l) : l.interesse==="Captação"
+    case "primeiro": return `Olá ${pn}, tudo bem? Aqui é ${eu}, da Monfernatti Imóveis. ` + (l.avaliacao ? msgPrimeiroAvaliacao(l) : l.pericia ? msgPrimeiroPericia(l) : l.interesse==="Captação"
       ? "Recebi seu pedido para anunciar seu imóvel. Podemos combinar uma visita para a avaliação e as fotos?"
       : im ? `Recebi seu interesse no imóvel ${im.titulo} (cód. ${im.codigo}). Posso te mandar mais detalhes ou já agendar uma visita?`
       : "Recebi seu contato. Me conta o que você procura que eu separo as melhores opções.");
@@ -758,6 +772,7 @@ function pintarLeadDin(){
   const enviado = iid => (l.enviados||[]).find(e=>e.imovelId===iid);
   preservar(el, ()=>{ el.innerHTML = `
     ${S.ligacao===l._id?`<div class="aviso aviso-acao"><span><b>Como foi a ligação?</b></span><span class="chips"><button class="btn btn-ouro btn-sm" data-act="atendeu" ${D}>Atendeu</button><button class="btn btn-linha btn-sm" data-act="nao-atendeu" ${D}>Não atendeu</button></span></div>`:""}
+    ${secPericiaLead(l)}
     ${secAvaliacaoLead(l)}
     <section class="ld-sec"><div class="ld-rot">Próximo contato <span class="${atrasado(l)?"atraso":""}">${l.proximoContato?`${diaRotulo(l.proximoContato)} às ${horaBR(l.proximoContato)}${atrasado(l)?" (atrasado)":""}`:"nenhum marcado"}</span></div>
       <div class="chips">${[["2h","Daqui 2 h"],["amanha","Amanhã 9h"],["3d","Em 3 dias"],["7d","Em 1 semana"]].map(([k,r])=>`<button class="chip" data-act="prox" data-v="${k}" ${D}>${r}</button>`).join("")}

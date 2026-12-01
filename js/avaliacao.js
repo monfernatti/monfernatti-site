@@ -245,7 +245,7 @@ function renderAvaliar(app){
         <div><span>3</span><h3>Você recebe o estudo</h3><p>Uma faixa de valor (mínimo, recomendado e máximo) com os imóveis usados na comparação, para decidir com segurança.</p></div>
       </div>
       <div class="cta-faixa"><div><h3>Precisa de um laudo oficial?</h3><p>Para inventário, partilha, divórcio, financiamento ou processo judicial, Fernando Monfernatti elabora o PTAM e o laudo de avaliação como avaliador CNAI 46.678 e perito judicial.</p></div>
-        <a class="btn btn-ouro" target="_blank" rel="noopener" href="${esc(waLink("Olá Fernando, vim pelo site e preciso de um laudo de avaliação de imóvel."))}">Falar sobre laudo</a></div>
+        <a class="btn btn-ouro" href="#pericias">Ver avaliações e perícias</a></div>
     </section>
     <section class="wrap sec" style="padding-top:0"><div class="sec-h"><div><h2>Dúvidas comuns</h2></div></div>
       <div class="faq">
