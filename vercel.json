@@ -1,4 +1,7 @@
 {
+  "rewrites": [
+    { "source": "/avaliacao-e-pericia", "destination": "/index.html" }
+  ],
   "headers": [
     { "source": "/(.*)", "headers": [
       { "key": "X-Content-Type-Options", "value": "nosniff" },
