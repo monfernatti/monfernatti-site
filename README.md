@@ -4,11 +4,12 @@ Site de imóveis com CRM próprio. Página única (HTML + JavaScript), hospedada
 com dados, fotos e login no Supabase.
 
 ## Estrutura
-- `index.html` — site (rotas: `#inicio`, `#comprar`, `#alugar`, `#imovel-<id>`, `#corretores`, `#servicos`, `#informacoes`, `#avaliar`, `#anunciar`, `#favoritos`) e entrada do CRM (`#crm`, `#entrar`).
+- `index.html` — site (rotas: `#inicio`, `#comprar`, `#alugar`, `#imovel-<id>`, `#corretores`, `#servicos`, `#informacoes`, `#noticias` (ou `/noticias`), `#noticia/<slug>`, `#avaliar`, `#anunciar`, `#favoritos`) e entrada do CRM (`#crm`, `#entrar`).
 - `js/crm.js` — o CRM: Hoje, Funil, Leads, Agenda, Imóveis, Relatórios e Equipe.
 - `js/guia.js` — aba Guia (captação, documentos, certidões, fotos e avaliação) e o checklist *Documentos da venda* de cada imóvel.
 - `js/avaliacao.js` — página pública *Avalie seu imóvel* (`#avaliar`) e, no CRM, a aba Avaliações com a ferramenta de estudo de mercado.
 - `js/documentos.js` — aba Documentos: modelos, gerador preenchido, impressão/PDF e Word. `js/vendor/qrcode.js` (MIT) gera os QR codes.
+- `js/noticias.js` — aba *Notícias* (lista, artigo, bloco na página inicial). O gestor oculta ou apaga pelo próprio artigo.
 - `js/config.js` — endereço e chave pública do Supabase.
 - `js/dados.js` — ligação com o Supabase (banco, fotos, login, acessos).
 - `manifest.webmanifest`, `sw.js`, `icons/` — instalar o CRM no celular como aplicativo.
@@ -18,9 +19,10 @@ com dados, fotos e login no Supabase.
 - `supabase/migracao-002-acessos.sql` — acesso por corretor (gestor vê tudo; corretor vê só a própria carteira).
 - `supabase/migracao-003-documentos.sql` — tabela `modelos` (textos editados, modelos próprios, dados da imobiliária).
 - `supabase/migracao-004-avaliacoes.sql` — pasta privada `avaliacoes` para as fotos enviadas pelos proprietários e limite maior para o pedido de avaliação.
+- `supabase/migracao-005-noticias.sql` — tabela `noticias` e a função `publicar_noticia(artigo)` usada pela rotina semanal.
 
 ## Configurar (uma vez)
-1. **Supabase**: crie um projeto (região São Paulo). Em *SQL Editor*, rode `supabase/schema.sql`, `supabase/seed.sql`, `supabase/migracao-002-acessos.sql`, `supabase/migracao-003-documentos.sql` e `supabase/migracao-004-avaliacoes.sql`.
+1. **Supabase**: crie um projeto (região São Paulo). Em *SQL Editor*, rode `supabase/schema.sql`, `supabase/seed.sql`, `supabase/migracao-002-acessos.sql`, `supabase/migracao-003-documentos.sql`, `supabase/migracao-004-avaliacoes.sql` e `supabase/migracao-005-noticias.sql`.
 2. **Usuário do CRM**: abra `/#entrar`, toque em *Primeiro acesso* e crie a senha com o e-mail `monfernattiimoveis@gmail.com` (ou crie em *Authentication > Users > Add user*).
    Para dar acesso a outra pessoa: no CRM, *Equipe* > abra o corretor > *Acesso ao CRM*. Depois ela faz o *Primeiro acesso* com o e-mail liberado.
 3. **Chaves**: em *Project Settings > API*, copie *Project URL* e *anon public key* para `js/config.js`.
@@ -47,3 +49,9 @@ O e-mail (Gmail) não é afetado.
 - **Documentos da venda** (em cada imóvel): checklist que se adapta ao tipo do imóvel e do proprietário. Marca a data de cada item, avisa certidão com mais de 30 dias, aceita *não se aplica* e monta a mensagem de WhatsApp pedindo ao proprietário só o que falta. Fica salvo em `privado.checklist`.
 - **Relatórios**: leads do mês por origem, tempo até a primeira resposta, visitas, propostas, negócios fechados, volume, comissões e motivos de perda.
 - **Avisos**: com o CRM aberto (ou instalado), chega aviso com som quando entra lead pelo site. Ative em ⋯ > *Ativar avisos*.
+
+## Notícias semanais
+Toda terça de manhã uma tarefa agendada do Claude pesquisa o que mudou no mercado imobiliário (financiamento, juros,
+leis, preços, Paraná e Norte Pioneiro), escreve um resumo original com link para as fontes, escolhe uma foto do Unsplash
+e publica rodando `select public.publicar_noticia('{...}'::jsonb)` no SQL Editor do Supabase, pelo navegador do Claude
+no computador do Fernando (painel já logado). Não existe chave guardada: o site não consegue chamar essa função.

@@ -1,6 +1,7 @@
 {
   "rewrites": [
-    { "source": "/avaliacao-e-pericia", "destination": "/index.html" }
+    { "source": "/avaliacao-e-pericia", "destination": "/index.html" },
+    { "source": "/noticias", "destination": "/index.html" }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [
