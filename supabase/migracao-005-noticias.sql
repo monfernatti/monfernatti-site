@@ -5,8 +5,8 @@
 -- Como funciona:
 --   * Visitantes leem as notícias publicadas.
 --   * Quem entra no CRM como gestor pode ocultar, editar ou apagar.
---   * A rotina semanal publica pela função publicar_noticia(chave, artigo). A chave fica só no banco
---     (tabela noticias_chave, sem acesso pelo site) e numa cópia privada do projeto; ela NÃO vai para o GitHub.
+--   * A rotina semanal publica pela função publicar_noticia(artigo), rodada no SQL Editor do Supabase
+--     (painel logado). O site não consegue chamar essa função: não existe chave nem senha guardada em lugar nenhum.
 
 create table if not exists public.noticias (
   id text primary key,                                   -- slug, ex.: "juros-financiamento-caixa-dezembro-2026"
@@ -23,23 +23,13 @@ drop policy if exists gestor_noticias on public.noticias;
 create policy gestor_noticias on public.noticias for all to authenticated
   using (public.eh_gestor()) with check (public.eh_gestor());
 
--- Chave da rotina automática: tabela sem nenhuma política = ninguém lê pelo site.
-create table if not exists public.noticias_chave (
-  id int primary key default 1 check (id = 1),
-  chave text not null
-);
-alter table public.noticias_chave enable row level security;
-
-create or replace function public.publicar_noticia(chave text, artigo jsonb) returns text
-language plpgsql security definer set search_path = public as $$
+drop function if exists public.publicar_noticia(text, jsonb);
+create or replace function public.publicar_noticia(artigo jsonb) returns text
+language plpgsql set search_path = public as $$
 declare
   slug text := artigo->>'slug';
   d jsonb;
 begin
-  if chave is null or length(chave) < 24
-     or not exists(select 1 from public.noticias_chave k where k.chave = publicar_noticia.chave) then
-    raise exception 'chave inválida';
-  end if;
   if slug is null or slug !~ '^[a-z0-9]+(-[a-z0-9]+)*$' or length(slug) > 120 then
     raise exception 'slug inválido';
   end if;
@@ -56,8 +46,7 @@ begin
   return slug;
 end $$;
 
-revoke all on function public.publicar_noticia(text, jsonb) from public;
-grant execute on function public.publicar_noticia(text, jsonb) to anon, authenticated;
+-- Só o painel do Supabase (SQL Editor) publica por aqui; visitantes e usuários do site não.
+revoke all on function public.publicar_noticia(jsonb) from public, anon, authenticated;
 
-select 'ok' as resultado, (select count(*) from public.noticias) as noticias,
-       (select count(*) from public.noticias_chave) as chave_configurada;
+select 'ok' as resultado, (select count(*) from public.noticias) as noticias;

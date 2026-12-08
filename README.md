@@ -19,7 +19,7 @@ com dados, fotos e login no Supabase.
 - `supabase/migracao-002-acessos.sql` — acesso por corretor (gestor vê tudo; corretor vê só a própria carteira).
 - `supabase/migracao-003-documentos.sql` — tabela `modelos` (textos editados, modelos próprios, dados da imobiliária).
 - `supabase/migracao-004-avaliacoes.sql` — pasta privada `avaliacoes` para as fotos enviadas pelos proprietários e limite maior para o pedido de avaliação.
-- `supabase/migracao-005-noticias.sql` — tabela `noticias` e a função `publicar_noticia(chave, artigo)` usada pela rotina semanal.
+- `supabase/migracao-005-noticias.sql` — tabela `noticias` e a função `publicar_noticia(artigo)` usada pela rotina semanal.
 
 ## Configurar (uma vez)
 1. **Supabase**: crie um projeto (região São Paulo). Em *SQL Editor*, rode `supabase/schema.sql`, `supabase/seed.sql`, `supabase/migracao-002-acessos.sql`, `supabase/migracao-003-documentos.sql`, `supabase/migracao-004-avaliacoes.sql` e `supabase/migracao-005-noticias.sql`.
@@ -53,6 +53,5 @@ O e-mail (Gmail) não é afetado.
 ## Notícias semanais
 Toda terça de manhã uma tarefa agendada do Claude pesquisa o que mudou no mercado imobiliário (financiamento, juros,
 leis, preços, Paraná e Norte Pioneiro), escreve um resumo original com link para as fontes, escolhe uma foto do Unsplash
-e publica pela função `publicar_noticia`. A chave dessa função fica só no banco (tabela `noticias_chave`) e em uma cópia
-privada do projeto: ela não vai para este repositório. Para trocar a chave, rode no SQL Editor
-`update public.noticias_chave set chave = '<nova>'` e atualize a cópia privada.
+e publica rodando `select public.publicar_noticia('{...}'::jsonb)` no SQL Editor do Supabase, pelo navegador do Claude
+no computador do Fernando (painel já logado). Não existe chave guardada: o site não consegue chamar essa função.
