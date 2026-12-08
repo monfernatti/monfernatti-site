@@ -951,6 +951,44 @@ b.fd-logo{height:auto;color:#d1ae70;font-family:"Barlow Condensed",Arial,sans-se
 .pe-form .opc{font-weight:500}
 @media(max-width:600px){.pe-form .linha2{grid-template-columns:minmax(0,1fr)}.pe-form{padding:16px}}
 .pe-ok{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+
+/* Notícias (#noticias, #noticia/<slug>) */
+@media(min-width:1241px){.nav{gap:0}.nav a{padding:8px 8px}}
+.nt-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.nt-card{background:var(--card);border:1px solid var(--linha);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--fg);display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s;min-width:0}
+.nt-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.08)}
+.nt-card:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.nt-foto{position:relative;aspect-ratio:16/9;background:var(--marca)}
+.nt-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.nt-sem-foto{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ouro);font-family:var(--f-display);font-size:22px;text-transform:uppercase;letter-spacing:.06em}
+.nt-oculta{position:absolute;top:10px;left:10px;background:#1d2823;color:#fff;font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px}
+.nt-info{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px}
+.nt-info h3{font-size:22px;line-height:1.1}
+.nt-info p{margin:0;color:var(--muted);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nt-meta{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.nt-meta b{color:var(--ouro-forte)}
+@media(min-width:900px){.nt-grande{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr}.nt-grande .nt-foto{aspect-ratio:auto;min-height:300px}.nt-grande .nt-info{padding:28px;justify-content:center}.nt-grande h3{font-size:32px}.nt-grande p{-webkit-line-clamp:5;font-size:16px}}
+.nt-filtro{margin-bottom:20px}
+.nt-nota{color:var(--muted);font-size:13px;margin-top:26px;max-width:70ch}
+.nt-artigo{max-width:760px}
+.nt-voltar{display:block;width:max-content;margin-bottom:18px;color:var(--ouro-forte);font-weight:700;text-decoration:none}
+.nt-artigo h1{font-size:clamp(32px,4.6vw,48px);margin:10px 0 12px}
+.nt-linha-fina{font-size:19px;color:var(--muted);margin:0 0 22px;line-height:1.45}
+.nt-capa{margin:0 0 26px}
+.nt-capa img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;background:var(--chip)}
+.nt-capa figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+.nt-corpo{font-size:17px;line-height:1.7}
+.nt-corpo h2{font-size:28px;margin:30px 0 10px}
+.nt-corpo h3{font-size:22px;margin:24px 0 8px}
+.nt-corpo p{margin:0 0 16px}
+.nt-corpo ul,.nt-corpo ol{padding-left:22px;margin:0 0 16px}
+.nt-corpo li{margin-bottom:6px}
+.nt-corpo a,.nt-fontes a{color:var(--ouro-forte);overflow-wrap:anywhere}
+.nt-corpo blockquote{margin:0 0 16px;padding:10px 16px;border-left:4px solid var(--ouro);background:var(--suave);border-radius:0 10px 10px 0}
+.nt-fontes{margin-top:26px;padding-top:16px;border-top:1px solid var(--linha);font-size:14px}
+.nt-fontes ul{margin:8px 0 0;padding-left:20px}
+.nt-acoes{margin-top:16px}
+.nt-gestor{margin-top:22px}
 </style>
 </head>
 <body>
@@ -966,6 +1004,7 @@ b.fd-logo{height:auto;color:#d1ae70;font-family:"Barlow Condensed",Arial,sans-se
       <a href="#servicos" data-r="servicos">Serviços</a>
       <a href="#pericias" data-r="pericias">Perícias</a>
       <a href="#informacoes" data-r="informacoes" title="Informações úteis">Informações</a>
+      <a href="#noticias" data-r="noticias">Notícias</a>
       <a href="#avaliar" data-r="avaliar">Avaliar imóvel</a>
       <a href="#anunciar" data-r="anunciar" class="hide-m">Anunciar imóvel</a>
       <a href="#favoritos" data-r="favoritos" class="hide-m">♡ Favoritos</a>
@@ -981,7 +1020,7 @@ b.fd-logo{height:auto;color:#d1ae70;font-family:"Barlow Condensed",Arial,sans-se
 <footer class="rodape">
   <div class="wrap">
     <div><b>Fernando Monfernatti</b> · Corretor de Imóveis · CRECI 43397-PR<br>Rua dos Bandeirantes, 315, Sala 02, Centro, Cornélio Procópio, PR</div>
-    <div>WhatsApp <b class="tab">(43) 99977-9003</b><br>monfernattiimoveis@gmail.com<br><a href="https://www.instagram.com/monfernattiimoveis/" target="_blank" rel="noopener" style="color:inherit">Instagram @monfernattiimoveis</a><br><a href="/avaliacao-e-pericia" style="color:inherit">Avaliação de imóveis e perícia judicial</a><br><a href="#entrar" style="color:inherit;opacity:.7">Área do corretor</a></div>
+    <div>WhatsApp <b class="tab">(43) 99977-9003</b><br>monfernattiimoveis@gmail.com<br><a href="https://www.instagram.com/monfernattiimoveis/" target="_blank" rel="noopener" style="color:inherit">Instagram @monfernattiimoveis</a><br><a href="/avaliacao-e-pericia" style="color:inherit">Avaliação de imóveis e perícia judicial</a><br><a href="/noticias" style="color:inherit">Notícias do mercado imobiliário</a><br><a href="#entrar" style="color:inherit;opacity:.7">Área do corretor</a></div>
   </div>
 </footer>
 <a class="whats-float" id="whats-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" href="https://wa.me/5543999779003"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 1.9 1.1 2.7 1.1 1.6 2.5 2.9 4.2 3.7.5.2.9.4 1.4.5.5.2 1.1.2 1.6.1.6-.1 1.2-.5 1.5-1 .2-.3.2-.7.1-1.1l-.2-.2z"/></svg></a>
@@ -993,6 +1032,7 @@ b.fd-logo{height:auto;color:#d1ae70;font-family:"Barlow Condensed",Arial,sans-se
 <script src="/js/documentos.js"></script>
 <script src="/js/avaliacao.js"></script>
 <script src="/js/guia.js"></script>
+<script src="/js/noticias.js"></script>
 <script>
 const WHATS = "5543999779003";
 const ETAPAS = [
@@ -1058,8 +1098,10 @@ function ordenar(l){ return [...l].sort((a,b)=>(b.destaque?1:0)-(a.destaque?1:0)
 /* ---------- Rotas ---------- */
 function rota(){
   if(!location.hash && location.pathname.replace(/\/$/,"")==="/avaliacao-e-pericia") return {nome:"pericias"};
+  if(!location.hash && location.pathname.replace(/\/$/,"")==="/noticias") return {nome:"noticias"};
   const h = (location.hash||"#inicio").slice(1);
   if(h.startsWith("imovel-")) return {nome:"imovel", id:h.slice(7)};
+  if(h.startsWith("noticia/")) return {nome:"noticia", id:decodeURIComponent(h.slice(8))};
   return {nome:h||"inicio"};
 }
 window.addEventListener("hashchange", ()=>{ $("#nav").classList.remove("aberto"); $("#menu-btn").setAttribute("aria-expanded","false"); render(); window.scrollTo(0,0); });
@@ -1069,7 +1111,7 @@ const TITULO_PADRAO = document.title, DESC_PADRAO = (document.querySelector('met
 function metaPagina(t, d){ document.title = t; const m = document.querySelector('meta[name="description"]'); if(m) m.content = d; }
 function render(){
   const r = rota();
-  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on", a.dataset.r===r.nome));
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on", a.dataset.r===(r.nome==="noticia"?"noticias":r.nome)));
   const app = $("#app");
   document.body.classList.toggle("modo-crm", r.nome==="crm" && !!S.podeCrm);
   if(r.nome!=="crm" && $("#gaveta") && S.gav) fecharGaveta();
@@ -1079,6 +1121,8 @@ function render(){
   metaPagina(r.nome==="pericias" ? PE_TITULO : TITULO_PADRAO, r.nome==="pericias" ? PE_DESC : DESC_PADRAO);
   if(r.nome==="avaliar") return renderAvaliar(app);
   if(r.nome==="pericias") return renderPericias(app);
+  if(r.nome==="noticias") return renderNoticias(app);
+  if(r.nome==="noticia") return renderNoticia(app, r.id);
   if(r.nome==="entrar"||r.nome==="nova-senha") return renderEntrar(app, r.nome);
   if(!S.carregado){
     app.innerHTML = S.erroDb
@@ -1225,6 +1269,8 @@ function renderInicio(app){
       <span style="color:#cfd8d2;font-size:13px">Rua dos Bandeirantes, 315, Sala 02, Centro, Cornélio Procópio, PR</span>
     </div>
   </div></section>
+
+  ${secaoNoticiasInicio()}
 
   <section class="wrap sec">
     <div class="sec-h"><div><h2>Perguntas frequentes</h2></div></div>

@@ -100,6 +100,19 @@
       if(error) throw error;
       return Object.fromEntries((data||[]).filter(x=>x && x.signedUrl && x.path).map(x=>[x.path, x.signedUrl]));
     },
+    /* Notícias do mercado imobiliário (aba Notícias). Visitantes leem; o gestor oculta, mostra ou apaga. */
+    async noticias(){
+      const {data, error} = await sb.from("noticias").select("id,data,criado_em");
+      if(error) throw error;
+      return (data||[]).map(r=>({_id:r.id, criadoEm:r.criado_em, ...(r.data||{})}))
+        .sort((a,b)=>String(b.data||"").localeCompare(String(a.data||"")) || String(b.criadoEm).localeCompare(String(a.criadoEm)));
+    },
+    async alterarNoticia(id, campos){
+      const {data:atual, error:e1} = await sb.from("noticias").select("data").eq("id", id).maybeSingle(); if(e1) throw e1;
+      if(!atual) throw new Error("notícia não encontrada");
+      const {error} = await sb.from("noticias").update({data:{...atual.data, ...campos}, atualizado_em:new Date().toISOString()}).eq("id", id); if(error) throw error;
+    },
+    async apagarNoticia(id){ const {error} = await sb.from("noticias").delete().eq("id", id); if(error) throw error; },
     async baixarFotoAvaliacao(caminho){ const {data, error} = await sb.storage.from("avaliacoes").download(caminho); if(error) throw error; return data; }
   };
 })();
