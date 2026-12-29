@@ -1,7 +1,7 @@
 /* Service worker: deixa o site e o CRM abrirem rápido e funcionarem como aplicativo no celular.
    Páginas e scripts: busca na rede primeiro (sempre a versão nova) e usa a cópia guardada se estiver sem internet.
    Dados (Supabase) nunca passam por aqui. */
-const CACHE = "mf-2026-12-08a";
+const CACHE = "mf-2026-12-29a";
 const BASE = ["/", "/js/config.js", "/js/dados.js", "/js/crm.js", "/js/documentos.js", "/js/avaliacao.js", "/js/guia.js", "/js/noticias.js", "/favicon.png", "/icons/icon-192.png", "/manifest.webmanifest"];
 
 self.addEventListener("install", e=>{

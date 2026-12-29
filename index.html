@@ -1093,7 +1093,9 @@ async function iniciar(){
 }
 
 function ativos(){ return S.imoveis.filter(i=>i.status!=="oculto" && i.status!=="vendido"); }
-function ordenar(l){ return [...l].sort((a,b)=>(b.destaque?1:0)-(a.destaque?1:0) || (b.criadoEm||"").localeCompare(a.criadoEm||"")); }
+/* Destaque principal: abre a página inicial e as listas. Se houver mais de um marcado, vale o mais recente. */
+function principal(){ return ativos().filter(i=>i.principalEm).sort((a,b)=>b.principalEm.localeCompare(a.principalEm))[0]; }
+function ordenar(l){ const p = (principal()||{})._id; return [...l].sort((a,b)=>(b._id===p?1:0)-(a._id===p?1:0) || (b.destaque?1:0)-(a.destaque?1:0) || (b.criadoEm||"").localeCompare(a.criadoEm||"")); }
 
 /* ---------- Rotas ---------- */
 function rota(){
@@ -1197,7 +1199,7 @@ const GRUPOS = [
 ];
 function renderInicio(app){
   const l = ordenar(ativos());
-  const vitrine = l.find(i=>/casa/i.test(i.categoria||"")&&i.destaque) || l[0] || {};
+  const vitrine = principal() || l.find(i=>/casa/i.test(i.categoria||"")&&i.destaque) || l[0] || {};
   const cidades = cidadesDisp();
   const bairros = [...new Set(ativos().map(i=>i.bairro).filter(Boolean))].slice(0,5);
   const modo = S.modoBusca||"venda";
