@@ -563,7 +563,7 @@ function badgeAut(p){
 function crmImoveis(el){
   const l = [...imoveisF()].sort((a,b)=>String(b.codigo).localeCompare(String(a.codigo)));
   el.innerHTML = l.length?`<div class="tabela-wrap"><table><thead><tr><th></th><th>Cód.</th><th>Imóvel</th><th class="m-oculta">Bairro</th><th>Valor</th><th>Status</th><th class="m-oculta">Autorização</th><th class="m-oculta" title="Leads interessados neste imóvel">Leads</th><th class="m-oculta" title="Clientes cujo perfil combina com este imóvel">Combinam</th></tr></thead><tbody>
-  ${l.map(i=>`<tr class="click" data-i="${esc(i._id)}"><td>${(i.fotos||[])[0]?`<img src="${esc(i.fotos[0])}" alt="" style="width:56px;height:40px;object-fit:cover;border-radius:4px;display:block">`:""}</td><td class="tab">${esc(i.codigo)}</td><td><b>${esc(i.titulo)}</b>${i.destaque?' <span class="status" style="color:var(--ouro-forte)">Destaque</span>':""}<br><small class="nota">${esc(i.categoria||"")}</small></td><td class="m-oculta">${esc(i.bairro)}</td><td class="tab">${brl(i.preco)}</td><td><span class="status st-${esc(i.status||"disponivel")}">${esc(rotStatus(i.status))}</span></td><td class="m-oculta">${badgeAut(S.privado[i._id])}</td><td class="tab m-oculta">${S.leads.filter(x=>x.imovelId===i._id).length}</td><td class="tab m-oculta">${clientesQueCombinam(i).length||""}</td></tr>`).join("")}
+  ${l.map(i=>`<tr class="click" data-i="${esc(i._id)}"><td>${(i.fotos||[])[0]?`<img src="${esc(i.fotos[0])}" alt="" style="width:56px;height:40px;object-fit:cover;border-radius:4px;display:block">`:""}</td><td class="tab">${esc(i.codigo)}</td><td><b>${esc(i.titulo)}</b>${i.destaque?` <span class="status" style="color:var(--ouro-forte)">${i._id===(principal()||{})._id?"Destaque principal":"Destaque"}</span>`:""}<br><small class="nota">${esc(i.categoria||"")}</small></td><td class="m-oculta">${esc(i.bairro)}</td><td class="tab">${brl(i.preco)}</td><td><span class="status st-${esc(i.status||"disponivel")}">${esc(rotStatus(i.status))}</span></td><td class="m-oculta">${badgeAut(S.privado[i._id])}</td><td class="tab m-oculta">${S.leads.filter(x=>x.imovelId===i._id).length}</td><td class="tab m-oculta">${clientesQueCombinam(i).length||""}</td></tr>`).join("")}
   </tbody></table></div>`:`<div class="vazio">Nenhum imóvel cadastrado. Use "+ Imóvel" para o primeiro.</div>`;
 }
 
@@ -951,7 +951,7 @@ function abrirImovel(id, opc={}){
         <label class="campo">Tipo<select id="i-cat">${opcoes(CATEGORIAS,i.categoria)}</select></label></div>
       <div class="linha3"><label class="campo">Valor (R$)<input id="i-preco" inputmode="numeric" value="${esc(i.preco||"")}"></label>
         <label class="campo">Status<select id="i-status">${["disponivel","reservado","vendido","oculto"].map(s=>`<option value="${s}" ${s===(i.status||"disponivel")?"selected":""}>${rotStatus(s)}</option>`).join("")}</select></label>
-        <label class="campo">Destaque na home<select id="i-dest"><option value="">Não</option><option value="1" ${i.destaque?"selected":""}>Sim</option></select></label></div>
+        <label class="campo">Destaque na home<select id="i-dest"><option value="">Não</option><option value="1" ${i.destaque&&!i.principalEm?"selected":""}>Sim</option><option value="2" ${i.principalEm?"selected":""}>Sim, como principal</option></select></label></div>
       <div class="linha3"><label class="campo">Bairro<input id="i-bairro" value="${esc(i.bairro||"")}"></label><label class="campo">Cidade<input id="i-cidade" value="${esc(i.cidade||"")}"></label><label class="campo">UF<input id="i-uf" maxlength="2" value="${esc(i.uf||"PR")}"></label></div>
       <div class="linha3"><label class="campo">Área total (m²)<input id="i-at" inputmode="decimal" value="${esc(i.areaTotal||"")}"></label><label class="campo">Área construída (m²)<input id="i-ac" inputmode="decimal" value="${esc(i.areaConstruida||"")}"></label><label class="campo">Quartos<input id="i-qua" inputmode="numeric" value="${esc(i.quartos||"")}"></label></div>
       <div class="linha3"><label class="campo">Suítes<input id="i-sui" inputmode="numeric" value="${esc(i.suites||"")}"></label><label class="campo">Banheiros<input id="i-ban" inputmode="numeric" value="${esc(i.banheiros||"")}"></label><label class="campo">Vagas<input id="i-vag" inputmode="numeric" value="${esc(i.vagas||"")}"></label></div>
@@ -1003,6 +1003,7 @@ function abrirImovel(id, opc={}){
     const num = v => v==="" ? null : Number(String(v).replace(",","."));
     const dados = { titulo:$("#i-titulo").value.trim(), codigo:$("#i-codigo").value.trim(), finalidade:$("#i-fin").value, categoria:$("#i-cat").value,
       preco:Number(soDig($("#i-preco").value))||0, status:$("#i-status").value, destaque:!!$("#i-dest").value,
+      principalEm: $("#i-dest").value==="2" ? (i.principalEm || new Date().toISOString()) : null,
       bairro:$("#i-bairro").value.trim(), cidade:$("#i-cidade").value.trim(), uf:$("#i-uf").value.trim().toUpperCase(),
       areaTotal:num($("#i-at").value), areaConstruida:num($("#i-ac").value), quartos:num($("#i-qua").value), suites:num($("#i-sui").value), banheiros:num($("#i-ban").value), vagas:num($("#i-vag").value),
       aceitaFinanciamento:!!$("#i-fi").value, aceitaFGTS:!!$("#i-fg").value, aceitaPermuta:!!$("#i-pe").value,
@@ -1018,6 +1019,7 @@ function abrirImovel(id, opc={}){
       let docId = id;
       if(id) await S.db.collection("imoveis").doc(id).update(dados);
       else { const ref = S.db.collection("imoveis").doc(dados.codigo.replace(/[^\w-]/g,"")||undefined); docId = ref.id; await ref.set({...dados, criadoEm:hoje()}); }
+      if(dados.principalEm) for(const o of S.imoveis.filter(x=>x._id!==docId && x.principalEm)){ try{ await S.db.collection("imoveis").doc(o._id).update({principalEm:null}); }catch(err){} }
       if(temPriv || S.privado[docId]){ await S.db.doc("privado/"+docId).set(priv); S.privado[docId] = priv; }
       if(!id && opc.priv && opc.priv.origemLead){ const ld = S.leads.find(x=>x._id===opc.priv.origemLead); if(ld) salvarLead(ld._id, {}, [{tipo:"Nota", texto:`Imóvel captado e cadastrado: ${dados.codigo} · ${dados.titulo}.`}]); }
       r.className="ok-box"; r.textContent = dados.status==="oculto" ? "Imóvel salvo (oculto no site)." : "Imóvel salvo e publicado no site.";
